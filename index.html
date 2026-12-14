@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>写真集『冬の切符』ご購入特典 | SMIRE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#eef4fa;
+        --bg-grad-1:#f7fbff;
+        --bg-grad-2:#e3eef8;
+        --card:#ffffff;
+        --card-soft:#f2f7fc;
+        --ink:#2c3a4d;
+        --ink-soft:#5d7189;
+        --ink-faint:#8aa0b8;
+        --line:#d7e5f2;
+        --accent:#4f86b8;
+        --accent-deep:#35648f;
+        --accent-soft:#dcebf7;
+        --gold:#c8a86a;
+        --shadow:0 10px 30px rgba(79,134,184,.12);
+        --radius:20px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#101a28;
+          --bg-grad-1:#162334;
+          --bg-grad-2:#0e1826;
+          --card:#1a2a3f;
+          --card-soft:#213349;
+          --ink:#e8f0f8;
+          --ink-soft:#b3c6da;
+          --ink-faint:#7e97b1;
+          --line:#2e445f;
+          --accent:#8fbcd9;
+          --accent-deep:#a9cde8;
+          --accent-soft:#243a55;
+          --shadow:0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        font-family:"Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        color:var(--ink);
+        background:linear-gradient(180deg, var(--bg-grad-1) 0%, var(--bg) 340px, var(--bg-grad-2) 100%);
+        line-height:1.8;
+        -webkit-font-smoothing:antialiased;
+      }
+      #snow{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+      .flake{ position:absolute; top:-4vh; color:#fff; text-shadow:0 0 6px rgba(140,180,220,.7); opacity:.85; animation:fall linear infinite; user-select:none; }
+      @media (prefers-color-scheme: dark){ .flake{ color:#cfe4f5; } }
+      @keyframes fall{
+        to{ transform:translateY(108vh) translateX(3vw) rotate(200deg); }
+      }
+      @media (prefers-reduced-motion: reduce){
+        .flake{ animation:none; display:none; }
+        html{ scroll-behavior:auto; }
+      }
+      .wrap{ position:relative; z-index:1; max-width:720px; margin:0 auto; padding:0 18px 56px; }
+
+      /* ---------- Header ---------- */
+      header{ text-align:center; padding:52px 6px 8px; }
+      .ticket-mark{
+        display:inline-flex; align-items:center; gap:10px;
+        font-family:"Noto Serif JP", serif; letter-spacing:.35em; font-size:.78rem; color:var(--accent);
+        text-transform:none; margin-bottom:18px;
+      }
+      .ticket-mark::before,.ticket-mark::after{ content:""; width:34px; height:1px; background:var(--accent); opacity:.55; }
+      h1{
+        font-family:"Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-weight:700; font-size:clamp(1.65rem, 6.4vw, 2.4rem); line-height:1.45; margin:0 0 6px; letter-spacing:.04em;
+      }
+      h1 .book{ color:var(--accent-deep); }
+      .subtitle{ font-family:"Noto Serif JP", serif; letter-spacing:.5em; font-size:.85rem; color:var(--ink-faint); margin:0 0 28px; text-indent:.5em; }
+      .greeting{
+        background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:26px 24px 22px; text-align:left; position:relative;
+      }
+      .greeting::before{
+        content:"❄"; position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+        background:var(--card); border:1px solid var(--line); width:28px; height:28px; border-radius:50%;
+        display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:.85rem; line-height:1;
+      }
+      .greeting p{ margin:0 0 .7em; font-size:.97rem; }
+      .greeting p:last-of-type{ margin-bottom:0; }
+      .sign{ text-align:right; font-family:"Noto Serif JP", serif; letter-spacing:.3em; color:var(--accent-deep); margin-top:14px !important; font-size:.95rem; }
+
+      /* perforated ticket divider */
+      .perf{ display:flex; align-items:center; gap:12px; margin:34px 2px 6px; color:var(--ink-faint); }
+      .perf::before,.perf::after{ content:""; flex:1; border-top:2px dashed var(--line); }
+      .perf span{ font-size:.8rem; letter-spacing:.25em; font-family:"Noto Serif JP", serif; }
+
+      /* ---------- Sections ---------- */
+      section{ margin-top:30px; }
+      .sec-head{ display:flex; align-items:baseline; gap:14px; margin:0 4px 6px; }
+      .sec-no{
+        font-family:"Noto Serif JP", serif; font-size:.8rem; letter-spacing:.18em; color:#fff;
+        background:linear-gradient(135deg, var(--accent), var(--accent-deep));
+        border-radius:999px; padding:5px 14px; white-space:nowrap; line-height:1.5;
+      }
+      @media (prefers-color-scheme: dark){ .sec-no{ color:#10202f; } }
+      h2{ font-family:"Noto Serif JP", serif; font-size:1.32rem; font-weight:700; margin:0; letter-spacing:.03em; }
+      .sec-desc{ margin:2px 4px 16px; color:var(--ink-soft); font-size:.93rem; }
+      .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; }
+      .frame{ position:relative; width:100%; border-radius:14px; overflow:hidden; background:var(--card-soft); border:1px solid var(--line); }
+      .frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+      .frame.video{ aspect-ratio:16/9; }
+      /* video thumbnail link (tap to play on Drive) */
+      .video-link{ display:block; position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:var(--card-soft); text-decoration:none; aspect-ratio:16/9; }
+      .video-link img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+      .video-link .play{
+        position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+        width:74px; height:74px; border-radius:50%;
+        background:rgba(255,255,255,.92); border:1px solid var(--line);
+        box-shadow:0 8px 24px rgba(44,58,77,.28);
+        display:flex; align-items:center; justify-content:center;
+        color:var(--accent-deep); font-size:1.7rem; line-height:1; padding-left:6px;
+        transition:transform .2s ease, background .2s ease;
+      }
+      .video-link:hover .play, .video-link:focus-visible .play{ transform:translate(-50%,-50%) scale(1.07); background:#fff; }
+      .video-link:active .play{ transform:translate(-50%,-50%) scale(.97); }
+      .video-link .play.sm{ width:54px; height:54px; font-size:1.25rem; padding-left:5px; }
+      /* in-page thank-you video (native player, no external service) */
+      .thanks-video{ width:100%; aspect-ratio:1104/832; display:block; border-radius:14px; border:1px solid var(--line); background:#0d1622; }
+      .tap-note{ margin:14px 2px 2px; font-size:.92rem; color:var(--accent-deep); text-align:center; font-weight:700; }
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        min-height:48px; padding:10px 22px; border-radius:999px; text-decoration:none;
+        font-weight:700; font-size:.95rem; line-height:1.4;
+        color:var(--accent-deep); background:var(--accent-soft); border:1px solid var(--line);
+        transition:background .2s ease, transform .2s ease;
+      }
+      .btn:hover{ background:var(--line); }
+      .btn:active{ transform:scale(.98); }
+      .btn.solid{ background:linear-gradient(135deg, var(--accent), var(--accent-deep)); color:#fff; border:none; }
+      @media (prefers-color-scheme: dark){ .btn.solid{ color:#0f1e30; } }
+      .btn-row{ text-align:center; margin-top:14px; }
+
+      /* ---------- Wallpapers ---------- */
+      .wp-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      .wp{
+        display:flex; flex-direction:column; width:100%; color:var(--ink);
+        background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow);
+      }
+      .wp-open{
+        display:block; width:100%; padding:0; font:inherit; text-align:left; cursor:pointer;
+        background:none; border:0; color:var(--ink);
+      }
+      .wp-open:focus-visible{ outline:3px solid var(--accent); outline-offset:-3px; }
+      .wp-save{
+        margin-top:auto; width:100%; min-height:48px; padding:11px 8px;
+        border:0; border-top:1px solid var(--line); background:var(--accent-soft);
+        color:var(--accent-deep); font:inherit; font-weight:700; font-size:.92rem; cursor:pointer;
+        transition:background .2s ease;
+      }
+      .wp-save:hover{ background:var(--line); }
+      .wp-save:active{ background:var(--line); }
+      .wp-save[disabled]{ opacity:.65; cursor:default; }
+      .wp .thumb{ display:block; aspect-ratio:9/16; background:var(--card-soft); overflow:hidden; }
+      .wp img{ width:100%; height:100%; object-fit:cover; display:block; }
+      .wp .cap{ display:block; padding:10px 12px 12px; }
+      .wp .cap .t{ font-weight:700; font-size:.92rem; line-height:1.5; display:block; }
+      .wp .cap .d{ font-size:.78rem; color:var(--accent); font-weight:500; }
+      .wp-note{ margin:14px 4px 0; font-size:.85rem; color:var(--ink-soft); text-align:center; }
+
+      /* ---------- Wallpaper lightbox (in-page enlargement) ---------- */
+      .lightbox{
+        position:fixed; inset:0; z-index:60; display:flex; flex-direction:column;
+        align-items:center; justify-content:center; gap:12px; overflow-y:auto;
+        background:rgba(10,20,34,.93); padding:18px 14px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .lightbox[hidden]{ display:none; }
+      .lightbox figure{ margin:0; display:flex; flex-direction:column; align-items:center; gap:10px; max-height:100%; }
+      .lightbox img{
+        max-width:min(94vw, 520px); max-height:58vh; object-fit:contain; display:block;
+        border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.5); background:#0d1622;
+        /* 長押しで保存メニューが出るよう、呼び出し・選択を標準に戻す */
+        -webkit-touch-callout:default; -webkit-user-select:auto; user-select:auto;
+        touch-action:auto; pointer-events:auto;
+      }
+      .lb-save{
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        min-height:54px; padding:13px 34px; border-radius:999px; text-decoration:none;
+        font:inherit; font-weight:700; font-size:1.05rem; line-height:1.4; letter-spacing:.04em; cursor:pointer;
+        color:#10202f; background:linear-gradient(135deg, #a9cde8, #dcebf7);
+        border:1px solid rgba(255,255,255,.5); box-shadow:0 10px 26px rgba(0,0,0,.35);
+      }
+      .lb-save:active{ transform:scale(.98); }
+      .lb-save[disabled]{ opacity:.65; cursor:default; }
+      .lb-status{ margin:0; font-size:.86rem; color:#dcebf7; text-align:center; line-height:1.7; min-height:1.2em; }
+      .lb-open{ font-size:.84rem; color:#b9cede; text-decoration:underline; text-underline-offset:3px; padding:6px 4px; }
+      button.lb-open{ background:none; border:0; font:inherit; font-size:.84rem; cursor:pointer; }
+      .lightbox figcaption{
+        font-family:"Noto Serif JP", serif; font-weight:700; font-size:1rem; color:#eef5fc; letter-spacing:.06em; text-align:center;
+      }
+      .lb-hint{ margin:0; font-size:.82rem; color:#b9cede; text-align:center; line-height:1.7; }
+      .lb-close{
+        position:absolute; top:calc(12px + env(safe-area-inset-top, 0px)); right:14px;
+        width:46px; height:46px; min-height:46px; border-radius:50%; border:1px solid rgba(255,255,255,.35);
+        background:rgba(255,255,255,.12); color:#fff; font-size:1.25rem; line-height:1; cursor:pointer;
+        display:flex; align-items:center; justify-content:center;
+      }
+      .lb-close:active{ background:rgba(255,255,255,.28); }
+
+      /* ---------- Recommended songs ---------- */
+      .song-list{ display:flex; flex-direction:column; gap:16px; }
+      .song .song-title{ font-family:"Noto Serif JP", serif; font-weight:700; font-size:1.08rem; margin:0 0 4px; letter-spacing:.02em; }
+      .song .song-desc{ margin:0; color:var(--ink-soft); font-size:.92rem; }
+
+      /* ---------- Bonus cuts ---------- */
+      .cut-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+      .cut{
+        margin:0; background:var(--card); border:1px solid var(--line); border-radius:16px;
+        overflow:hidden; box-shadow:var(--shadow);
+      }
+      .cut img{ width:100%; aspect-ratio:3/4; object-fit:cover; display:block; background:var(--card-soft); }
+      .cut-open{
+        display:block; width:100%; padding:0; font:inherit; cursor:pointer;
+        background:none; border:0; color:var(--ink);
+      }
+      .cut-open:focus-visible{ outline:3px solid var(--accent); outline-offset:-3px; }
+      .cut .cut-cap{
+        display:block;
+        font-family:"Noto Serif JP", serif; font-weight:700; font-size:.88rem; color:var(--ink);
+        letter-spacing:.06em; text-align:center; padding:9px 6px 11px; line-height:1.55;
+      }
+      .soon-msg{ text-align:center; margin:16px 0 0; font-family:"Noto Serif JP", serif; font-size:1.02rem; color:var(--accent-deep); }
+
+      /* ---------- Bonus cuts fullscreen viewer ---------- */
+      .cut-viewer{
+        position:fixed; inset:0; z-index:70; display:flex; flex-direction:column;
+        align-items:center; justify-content:center; gap:12px;
+        background:rgba(8,16,28,.97);
+        padding:14px 10px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .cut-viewer[hidden]{ display:none; }
+      .cut-viewer figure{ margin:0; display:flex; flex-direction:column; align-items:center; gap:12px; max-height:100%; }
+      .cut-viewer img{
+        max-width:min(98vw, 900px);
+        max-height:calc(100vh - 118px); max-height:calc(100dvh - 118px);
+        object-fit:contain; display:block; border-radius:10px;
+        box-shadow:0 18px 50px rgba(0,0,0,.55); background:#0d1622;
+      }
+      .cut-viewer figcaption{
+        font-family:"Noto Serif JP", serif; font-weight:700; font-size:1.02rem; color:#eef5fc;
+        letter-spacing:.08em; text-align:center; line-height:1.6;
+      }
+      .cut-viewer .cv-count{ display:block; font-size:.8rem; font-weight:500; color:#9db8cf; letter-spacing:.2em; margin-top:2px; }
+      .cv-nav{
+        position:absolute; top:50%; transform:translateY(-50%);
+        width:46px; height:46px; min-height:46px; border-radius:50%;
+        border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12);
+        color:#fff; font-size:1.35rem; line-height:1; cursor:pointer;
+        display:flex; align-items:center; justify-content:center;
+      }
+      .cv-nav:active{ background:rgba(255,255,255,.28); }
+      .cv-prev{ left:10px; }
+      .cv-next{ right:10px; }
+      .cv-hint{ margin:0; font-size:.8rem; color:#9db8cf; text-align:center; line-height:1.7; }
+
+      /* ---------- Footer ---------- */
+      footer{ margin-top:44px; text-align:center; }
+      .foot-card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:28px 22px; }
+      .foot-card h2{ font-size:1.15rem; margin-bottom:8px; }
+      .foot-card p{ margin:0 0 18px; color:var(--ink-soft); font-size:.92rem; }
+      .thanks{ margin:30px 6px 0; font-family:"Noto Serif JP", serif; font-size:1rem; line-height:2; color:var(--ink); }
+      .thanks .heart{ color:#d77b9a; }
+      .copyright{ margin-top:22px; font-size:.75rem; letter-spacing:.2em; color:var(--ink-faint); font-family:"Noto Serif JP", serif; }
+
+      @media (min-width:560px){
+        .wp-grid{ grid-template-columns:repeat(3, 1fr); }
+        .greeting{ padding:30px 32px 26px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="snow" aria-hidden="true"></div>
+    <div class="wrap">
+
+      <header>
+        <div class="ticket-mark">WINTER&nbsp;TICKET</div>
+        <h1>写真集<span class="book">『冬の切符』</span><br />ご購入特典</h1>
+        <p class="subtitle">— SMIRE —</p>
+        <div class="greeting">
+          <p>写真集『冬の切符』を手に取ってくださって、本当にありがとうございます。</p>
+          <p>この冬の旅の思い出を、ページをめくるだけじゃなく、動画や歌、壁紙でもそばに感じてもらえたら嬉しくて、ささやかな特典をご用意しました。あなたの毎日に、ほんの少しでも温かい笑顔が届きますように。</p>
+          <p class="sign">SMIRE</p>
+        </div>
+      </header>
+
+      <div class="perf" aria-hidden="true"><span>❄ ❄ ❄</span></div>
+
+      <!-- 特典1 -->
+      <section aria-labelledby="h-video">
+        <div class="sec-head">
+          <span class="sec-no">特典 01</span>
+          <h2 id="h-video">ありがとう動画</h2>
+        </div>
+        <p class="sec-desc">写真集を傍らに置いて、SMIREから直接「ありがとう」をお伝えする約31秒の動画です。再生ボタンを押すと、このページの中でそのまま再生できます。</p>
+        <div class="card">
+          <video class="thanks-video" controls playsinline preload="metadata" poster="assets/asset01.jpg" src="assets/asset02.mp4" aria-label="ありがとう動画（SMIRE）"></video>
+        </div>
+      </section>
+
+      <!-- 特典2 -->
+      <section aria-labelledby="h-wall">
+        <div class="sec-head">
+          <span class="sec-no">特典 02</span>
+          <h2 id="h-wall">スマホ壁紙 6枚</h2>
+        </div>
+        <p class="sec-desc">『冬の切符』の世界から切り取った、スマホ用壁紙です。気分や季節に合わせて、着せ替えて楽しんでください。</p>
+        <div class="wp-grid">
+          <div class="wp">
+            <button class="wp-open" type="button" data-full="assets/asset03.jpg" data-title="カフェの窓辺で" data-file="SMIRE-fuyunokippu-wallpaper-1.jpg" aria-label="壁紙1「カフェの窓辺で」を拡大表示">
+              <span class="thumb"><img src="assets/asset04.jpg" alt="壁紙1「カフェの窓辺で」" loading="lazy" /></span>
+              <span class="cap"><span class="t">カフェの窓辺で</span><span class="d">タップで拡大表示</span></span>
+            </button>
+            <button class="wp-save" type="button" data-full="assets/asset03.jpg" data-title="カフェの窓辺で" data-file="SMIRE-fuyunokippu-wallpaper-1.jpg" aria-label="壁紙1「カフェの窓辺で」を保存">⬇ この壁紙を保存</button>
+          </div>
+          <div class="wp">
+            <button class="wp-open" type="button" data-full="assets/asset06.jpg" data-title="夕焼けの丘" data-file="SMIRE-fuyunokippu-wallpaper-2.jpg" aria-label="壁紙2「夕焼けの丘」を拡大表示">
+              <span class="thumb"><img src="assets/asset07.jpg" alt="壁紙2「夕焼けの丘」" loading="lazy" /></span>
+              <span class="cap"><span class="t">夕焼けの丘</span><span class="d">タップで拡大表示</span></span>
+            </button>
+            <button class="wp-save" type="button" data-full="assets/asset06.jpg" data-title="夕焼けの丘" data-file="SMIRE-fuyunokippu-wallpaper-2.jpg" aria-label="壁紙2「夕焼けの丘」を保存">⬇ この壁紙を保存</button>
+          </div>
+          <div class="wp">
+            <button class="wp-open" type="button" data-full="assets/asset09.jpg" data-title="星空の駅" data-file="SMIRE-fuyunokippu-wallpaper-3.jpg" aria-label="壁紙3「星空の駅」を拡大表示">
+              <span class="thumb"><img src="assets/asset10.jpg" alt="壁紙3「星空の駅」" loading="lazy" /></span>
+              <span class="cap"><span class="t">星空の駅</span><span class="d">タップで拡大表示</span></span>
+            </button>
+            <button class="wp-save" type="button" data-full="assets/asset09.jpg" data-title="星空の駅" data-file="SMIRE-fuyunokippu-wallpaper-3.jpg" aria-label="壁紙3「星空の駅」を保存">⬇ この壁紙を保存</button>
+          </div>
+          <div class="wp">
+            <button class="wp-open" type="button" data-full="assets/asset12.jpg" data-title="白いドレスと湖畔の夕景" data-file="SMIRE-fuyunokippu-wallpaper-4.jpg" aria-label="壁紙4「白いドレスと湖畔の夕景」を拡大表示">
+              <span class="thumb"><img src="assets/asset13.jpg" alt="壁紙4「白いドレスと湖畔の夕景」" loading="lazy" /></span>
+              <span class="cap"><span class="t">白いドレスと湖畔の夕景</span><span class="d">タップで拡大表示</span></span>
+            </button>
+            <button class="wp-save" type="button" data-full="assets/asset12.jpg" data-title="白いドレスと湖畔の夕景" data-file="SMIRE-fuyunokippu-wallpaper-4.jpg" aria-label="壁紙4「白いドレスと湖畔の夕景」を保存">⬇ この壁紙を保存</button>
+          </div>
+          <div class="wp">
+            <button class="wp-open" type="button" data-full="assets/asset15.jpg" data-title="秋の並木道" data-file="SMIRE-fuyunokippu-wallpaper-5.jpg" aria-label="壁紙5「秋の並木道」を拡大表示">
+              <span class="thumb"><img src="assets/asset16.jpg" alt="壁紙5「秋の並木道」" loading="lazy" /></span>
+              <span class="cap"><span class="t">秋の並木道</span><span class="d">タップで拡大表示</span></span>
+            </button>
+            <button class="wp-save" type="button" data-full="assets/asset15.jpg" data-title="秋の並木道" data-file="SMIRE-fuyunokippu-wallpaper-5.jpg" aria-label="壁紙5「秋の並木道」を保存">⬇ この壁紙を保存</button>
+          </div>
+          <div class="wp">
+            <button class="wp-open" type="button" data-full="assets/asset18.jpg" data-title="雪の駅の笑顔" data-file="SMIRE-fuyunokippu-wallpaper-6.jpg" aria-label="壁紙6「雪の駅の笑顔」を拡大表示">
+              <span class="thumb"><img src="assets/asset19.jpg" alt="壁紙6「雪の駅の笑顔」" loading="lazy" /></span>
+              <span class="cap"><span class="t">雪の駅の笑顔</span><span class="d">タップで拡大表示</span></span>
+            </button>
+            <button class="wp-save" type="button" data-full="assets/asset18.jpg" data-title="雪の駅の笑顔" data-file="SMIRE-fuyunokippu-wallpaper-6.jpg" aria-label="壁紙6「雪の駅の笑顔」を保存">⬇ この壁紙を保存</button>
+          </div>
+        </div>
+        <p class="wp-note">各壁紙の下の「⬇ この壁紙を保存」ボタンを押すと、そのままダウンロードが始まります（共有画面は開きませんし、長押しも必要ありません）。ダウンロードが終わったら、完了の通知やダウンロードフォルダからご確認ください。iPhoneでは共有シートが開くので「画像を保存」を選んでください。うまくダウンロードできないときは、画像をタップした拡大表示からも保存できます。</p>
+      </section>
+
+      <!-- 特典3 -->
+      <section aria-labelledby="h-song">
+        <div class="sec-head">
+          <span class="sec-no">特典 03</span>
+          <h2 id="h-song">おすすめの楽曲</h2>
+        </div>
+        <p class="sec-desc">写真集の旅のおともに、SMIREの楽曲もどうぞ。看板曲のミュージックビデオと、配信中の人気曲のフルバージョン（YouTube）を集めました。タップするとYouTubeで聴けます。</p>
+        <div class="song-list">
+          <div class="card song">
+            <p class="song-title">輝ける場所へ（リニューアルver.）【公式MV】</p>
+            <p class="song-desc">SMIREの看板曲。UGC＆ショート動画で累計3,000万回以上再生された、希望のアンセムです。初の公式ミュージックビデオをぜひご覧ください。</p>
+            <a class="video-link" style="margin-top:14px;" href="https://youtu.be/n09Ww90S4LQ" target="_blank" rel="noopener" aria-label="輝ける場所へ（リニューアルver.）のMVをYouTubeで観る">
+              <img src="assets/asset21.jpg" alt="輝ける場所へ（リニューアルver.）公式MV（SMIRE）" loading="lazy" />
+              <span class="play sm" aria-hidden="true">▶</span>
+            </a>
+            <p class="tap-note">▶ タップでYouTubeが開きます（全画面で観たいときもYouTube側でそのままできます）</p>
+          </div>
+          <div class="card song">
+            <p class="song-title">そよ風のメロディー</p>
+            <p class="song-desc">もうひとつの看板ソング。UGC＆ショート動画で累計900万回を突破した、春のそよ風のように心を軽くしてくれる一曲です。</p>
+            <a class="video-link" style="margin-top:14px;" href="https://www.youtube.com/watch?v=bMbxZUolIFU" target="_blank" rel="noopener" aria-label="そよ風のメロディーのフルバージョンをYouTubeで聴く">
+              <img src="assets/asset22.jpg" alt="そよ風のメロディー（SMIRE）" loading="lazy" />
+              <span class="play sm" aria-hidden="true">▶</span>
+            </a>
+            <p class="tap-note">▶ タップでYouTubeが開きます（フルバージョン）</p>
+          </div>
+          <div class="card song">
+            <p class="song-title">ひとつの笑顔</p>
+            <p class="song-desc">小さな笑顔のぬくもりが、巡り巡って光になる——そんな願いを込めた、心温まる一曲です。</p>
+            <a class="video-link" style="margin-top:14px;" href="https://www.youtube.com/watch?v=HCKvlTGhQX0" target="_blank" rel="noopener" aria-label="ひとつの笑顔のフルバージョンをYouTubeで聴く">
+              <img src="assets/asset23.jpg" alt="ひとつの笑顔（SMIRE）" loading="lazy" />
+              <span class="play sm" aria-hidden="true">▶</span>
+            </a>
+            <p class="tap-note">▶ タップでYouTubeが開きます（フルバージョン）</p>
+          </div>
+          <div class="card song">
+            <p class="song-title">雨音のアリア（リニューアルVer.）</p>
+            <p class="song-desc">SMIREの最新曲。雨の雫が心に触れるように静かに染みわたる、切なくも美しいシネマティック・バラードです。バラードアルバム『光のバトン』から生まれた、とっておきの一曲をどうぞ。</p>
+            <a class="video-link" style="margin-top:14px;" href="https://www.youtube.com/watch?v=Yod7PwSGRGY" target="_blank" rel="noopener" aria-label="雨音のアリア（リニューアルVer.）のフルバージョンをYouTubeで聴く">
+              <img src="assets/asset24.jpg" alt="雨音のアリア（リニューアルVer.）（SMIRE）" loading="lazy" />
+              <span class="play sm" aria-hidden="true">▶</span>
+            </a>
+            <p class="tap-note">▶ タップでYouTubeが開きます（フルバージョン）</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 特典4 -->
+      <section aria-labelledby="h-soon">
+        <div class="sec-head">
+          <span class="sec-no">特典 04</span>
+          <h2 id="h-soon">未公開カット 3枚</h2>
+        </div>
+        <p class="sec-desc">写真集には収めきれなかった、とっておきの未公開カットです。冬の旅の途中で見せた、ちょっぴりおちゃめなSMIREの表情を集めています。写真をタップすると、全画面で大きく表示されます。</p>
+        <div class="cut-grid">
+          <figure class="cut">
+            <button class="cut-open" type="button" data-full="assets/asset25.jpg" data-title="ポストからひょっこり" aria-label="未公開カット1「ポストからひょっこり」を全画面で表示">
+              <img src="assets/asset25.jpg" alt="未公開カット1「ポストからひょっこり」" loading="lazy" />
+              <span class="cut-cap">ポストから<br />ひょっこり</span>
+            </button>
+          </figure>
+          <figure class="cut">
+            <button class="cut-open" type="button" data-full="assets/asset27.jpg" data-title="電車の中で駅弁タイム" aria-label="未公開カット2「電車の中で駅弁タイム」を全画面で表示">
+              <img src="assets/asset27.jpg" alt="未公開カット2「電車の中で駅弁タイム」" loading="lazy" />
+              <span class="cut-cap">電車の中で<br />駅弁タイム</span>
+            </button>
+          </figure>
+          <figure class="cut">
+            <button class="cut-open" type="button" data-full="assets/asset29.jpg" data-title="雪だるまづくり" aria-label="未公開カット3「雪だるまづくり」を全画面で表示">
+              <img src="assets/asset29.jpg" alt="未公開カット3「雪だるまづくり」" loading="lazy" />
+              <span class="cut-cap">雪だるま<br />づくり</span>
+            </button>
+          </figure>
+        </div>
+        <p class="soon-msg">お楽しみください🎶</p>
+      </section>
+
+      <footer>
+        <p class="thanks">『冬の切符』の旅にご一緒してくださって、ありがとうございました。<br />また新しい季節で、お会いできますように <span class="heart">♡</span></p>
+        <p class="copyright">SMIRE</p>
+      </footer>
+
+    </div>
+
+    <!-- 壁紙の拡大表示（ページ内オーバーレイ） -->
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="壁紙の拡大表示">
+      <button class="lb-close" id="lb-close" type="button" aria-label="閉じる">✕</button>
+      <figure>
+        <img id="lb-img" alt="" />
+        <figcaption id="lb-cap"></figcaption>
+      </figure>
+      <button class="lb-save" id="lb-save" type="button">⬇ 画像を保存</button>
+      <p class="lb-status" id="lb-status" aria-live="polite"></p>
+      <p class="lb-hint">「画像を保存」ボタンを押すと、そのままダウンロードが始まります（長押しは必要ありません）。<br />iPhoneでは共有シートが開くので「画像を保存」を選んでください。<br />閉じるときは、画像の外側か ✕ をタップしてください。</p>
+      <button class="lb-open" id="lb-share" type="button">ダウンロードが始まらないときは、共有画面から保存する</button>
+      <a class="lb-open" id="lb-open" href="#" target="_blank" rel="noopener">それでも保存できないときは、画像だけを開く</a>
+    </div>
+
+    <!-- 未公開カットの全画面表示 -->
+    <div class="cut-viewer" id="cut-viewer" hidden role="dialog" aria-modal="true" aria-label="未公開カットの全画面表示">
+      <button class="lb-close" id="cv-close" type="button" aria-label="閉じる">✕</button>
+      <button class="cv-nav cv-prev" id="cv-prev" type="button" aria-label="前のカット">‹</button>
+      <figure>
+        <img id="cv-img" alt="" />
+        <figcaption><span id="cv-cap"></span><span class="cv-count" id="cv-count"></span></figcaption>
+      </figure>
+      <button class="cv-nav cv-next" id="cv-next" type="button" aria-label="次のカット">›</button>
+      <p class="cv-hint">左右のボタンで前後のカットへ。閉じるときは ✕ か写真の外側をタップしてください。</p>
+    </div>
+
+    <script>
+      (function () {
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lb-img');
+        var lbCap = document.getElementById('lb-cap');
+        var lbClose = document.getElementById('lb-close');
+        var lbSave = document.getElementById('lb-save');
+        var lbOpen = document.getElementById('lb-open');
+        var lbShare = document.getElementById('lb-share');
+        var lbStatus = document.getElementById('lb-status');
+        var lastFocus = null;
+        var current = null; /* {full, title, file} */
+
+        /* ---- 保存処理（長押し不要）----
+           Android等の共有画面では「保存」が横スクロールの奥に隠れて
+           見つけにくいため、原則は共有画面を開かず直接ダウンロードする。
+           iPhoneだけは、ダウンロードだと写真アプリに入らず不便なうえ、
+           共有シートに「画像を保存」がそのまま見えるので共有を使う。
+           ダウンロードが始まらない環境向けに、拡大表示には
+           「共有画面から保存する」ボタンも残してある。 */
+        var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var fileCache = {};
+        function fetchFile(url, filename) {
+          if (fileCache[url]) return fileCache[url];
+          var p = fetch(url).then(function (r) {
+            if (!r.ok) throw new Error('fetch failed: ' + r.status);
+            return r.blob();
+          }).then(function (blob) {
+            return new File([blob], filename, { type: blob.type || 'image/jpeg' });
+          });
+          fileCache[url] = p;
+          p.catch(function () { delete fileCache[url]; });
+          return p;
+        }
+        function downloadFile(file) {
+          var url = URL.createObjectURL(file);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = file.name;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        }
+        /* 実ファイルのURLをそのままダウンロードする（共有画面は開かない）。
+           アプリ内ブラウザでも、実URLならダウンロードとして拾われやすい。
+           別タブ指定（target=_blank）はアプリ内ブラウザで無反応になる
+           ことがあるため付けない。 */
+        function downloadDirect(item) {
+          var a = document.createElement('a');
+          a.href = item.full;
+          a.download = item.file;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+        /* 戻り値: 'shared' | 'downloaded' | 'cancelled' | 'error' */
+        function saveWallpaper(item, onStatus, forceShare) {
+          if (!forceShare && !IS_IOS) {
+            downloadDirect(item);
+            return Promise.resolve('downloaded');
+          }
+          onStatus('保存の準備をしています…');
+          return fetchFile(item.full, item.file).then(function (file) {
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+              onStatus('共有画面が開きます。「画像を保存」を選んでください。');
+              return navigator.share({ files: [file], title: item.title }).then(function () {
+                return 'shared';
+              }).catch(function (e) {
+                if (e && e.name === 'AbortError') return 'cancelled';
+                /* 共有が許可されなかったらダウンロードへ */
+                downloadFile(file);
+                return 'downloaded';
+              });
+            }
+            downloadDirect(item);
+            return 'downloaded';
+          }).catch(function () {
+            return 'error';
+          });
+        }
+        var RESULT_MSG = {
+          shared: '共有シートで「画像を保存」を選ぶと、写真に保存できます。',
+          downloaded: 'ダウンロードを開始しました。完了の通知やダウンロードフォルダをご確認ください。始まらないときは、下の「共有画面から保存する」をお試しください。',
+          cancelled: '',
+          error: 'うまく保存できませんでした。下の「画像だけを開く」からお試しください。'
+        };
+
+        function openLb(btn) {
+          lastFocus = btn;
+          current = {
+            full: btn.getAttribute('data-full'),
+            title: btn.getAttribute('data-title') || '',
+            file: btn.getAttribute('data-file') || 'wallpaper.jpg'
+          };
+          lbImg.src = current.full;
+          lbImg.alt = current.title;
+          lbCap.textContent = current.title;
+          lbOpen.href = current.full;
+          lbStatus.textContent = '';
+          lb.hidden = false;
+          document.body.style.overflow = 'hidden';
+          /* 保存ボタンを押した瞬間に共有画面を開けるよう、先に取得しておく
+             （iPhoneの通常保存と、ダウンロードできないときの予備の両方で使う） */
+          fetchFile(current.full, current.file).catch(function () {});
+          lbClose.focus();
+        }
+        function closeLb() {
+          lb.hidden = true;
+          lbImg.removeAttribute('src');
+          document.body.style.overflow = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        var openBtns = document.querySelectorAll('.wp-open[data-full]');
+        for (var i = 0; i < openBtns.length; i++) {
+          (function (btn) {
+            btn.addEventListener('click', function () { openLb(btn); });
+          })(openBtns[i]);
+        }
+
+        /* カード下の「この壁紙を保存」ボタン */
+        var saveBtns = document.querySelectorAll('.wp-save[data-full]');
+        for (var j = 0; j < saveBtns.length; j++) {
+          (function (btn) {
+            var item = {
+              full: btn.getAttribute('data-full'),
+              title: btn.getAttribute('data-title') || '',
+              file: btn.getAttribute('data-file') || 'wallpaper.jpg'
+            };
+            /* iPhone（共有シート経由）のときだけ、押す直前に取得を始めて
+               共有シートが確実に開くようにする。直接ダウンロードでは不要。 */
+            btn.addEventListener('pointerdown', function () {
+              if (IS_IOS) fetchFile(item.full, item.file).catch(function () {});
+            });
+            btn.addEventListener('click', function () {
+              if (btn.disabled) return;
+              var original = btn.textContent;
+              btn.disabled = true;
+              saveWallpaper(item, function (msg) { btn.textContent = msg; }).then(function (result) {
+                btn.textContent = result === 'shared' ? '共有シートで「画像を保存」を選択'
+                  : result === 'downloaded' ? 'ダウンロードを開始しました'
+                  : result === 'error' ? '保存できませんでした（拡大表示からお試しください）'
+                  : original;
+                setTimeout(function () {
+                  btn.textContent = original;
+                  btn.disabled = false;
+                }, 4000);
+              });
+            });
+          })(saveBtns[j]);
+        }
+
+        /* 拡大表示の「画像を保存」ボタン */
+        lbSave.addEventListener('click', function () {
+          if (!current || lbSave.disabled) return;
+          lbSave.disabled = true;
+          saveWallpaper(current, function (msg) { lbStatus.textContent = msg; }).then(function (result) {
+            lbStatus.textContent = RESULT_MSG[result] || '';
+            lbSave.disabled = false;
+          });
+        });
+
+        /* 予備: ダウンロードが始まらない環境では、共有画面から保存する */
+        lbShare.addEventListener('click', function () {
+          if (!current || lbShare.disabled) return;
+          lbShare.disabled = true;
+          saveWallpaper(current, function (msg) { lbStatus.textContent = msg; }, true).then(function (result) {
+            lbStatus.textContent = RESULT_MSG[result] || '';
+            lbShare.disabled = false;
+          });
+        });
+
+        lbClose.addEventListener('click', closeLb);
+        lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+        document.addEventListener('keydown', function (e) {
+          if (!lb.hidden && (e.key === 'Escape' || e.key === 'Esc')) closeLb();
+        });
+      })();
+    </script>
+
+    <script>
+      /* 未公開カット3枚の全画面表示 */
+      (function () {
+        var viewer = document.getElementById('cut-viewer');
+        var img = document.getElementById('cv-img');
+        var cap = document.getElementById('cv-cap');
+        var count = document.getElementById('cv-count');
+        var closeBtn = document.getElementById('cv-close');
+        var prevBtn = document.getElementById('cv-prev');
+        var nextBtn = document.getElementById('cv-next');
+        var btns = document.querySelectorAll('.cut-open[data-full]');
+        var items = [];
+        for (var i = 0; i < btns.length; i++) {
+          items.push({
+            full: btns[i].getAttribute('data-full'),
+            title: btns[i].getAttribute('data-title') || ''
+          });
+        }
+        var idx = 0;
+        var lastFocus = null;
+
+        function show(n) {
+          idx = (n + items.length) % items.length;
+          img.src = items[idx].full;
+          img.alt = items[idx].title;
+          cap.textContent = items[idx].title;
+          count.textContent = (idx + 1) + ' / ' + items.length;
+        }
+        function open(n, btn) {
+          lastFocus = btn;
+          show(n);
+          viewer.hidden = false;
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+        }
+        function close() {
+          viewer.hidden = true;
+          img.removeAttribute('src');
+          document.body.style.overflow = '';
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        for (var j = 0; j < btns.length; j++) {
+          (function (btn, n) {
+            btn.addEventListener('click', function () { open(n, btn); });
+          })(btns[j], j);
+        }
+        closeBtn.addEventListener('click', close);
+        prevBtn.addEventListener('click', function () { show(idx - 1); });
+        nextBtn.addEventListener('click', function () { show(idx + 1); });
+        viewer.addEventListener('click', function (e) { if (e.target === viewer) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (viewer.hidden) return;
+          if (e.key === 'Escape' || e.key === 'Esc') close();
+          else if (e.key === 'ArrowLeft') show(idx - 1);
+          else if (e.key === 'ArrowRight') show(idx + 1);
+        });
+      })();
+    </script>
+
+    <script>
+      (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var box = document.getElementById('snow');
+        var chars = ['❄', '❅', '•'];
+        for (var i = 0; i < 26; i++) {
+          var s = document.createElement('span');
+          s.className = 'flake';
+          s.textContent = chars[i % chars.length];
+          s.style.left = (Math.random() * 100) + 'vw';
+          var size = 8 + Math.random() * 10;
+          s.style.fontSize = size + 'px';
+          s.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+          s.style.animationDuration = (11 + Math.random() * 14) + 's';
+          s.style.animationDelay = (-Math.random() * 20) + 's';
+          box.appendChild(s);
+        }
+      })();
+    </script>
+  </body>
+</html>
